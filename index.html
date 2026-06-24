@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="EEG-Face project page: a facial-image stimulated EEG dataset for analysis of brain-perceived multimedia.">
+  <title>EEG-Face | Project Page</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar" id="top">
+    <a class="conference" href="#top">ACM MM 2025 | PROJECT PAGE</a>
+    <a class="brand" href="#top">EEG<span>-FACE</span></a>
+    <button class="menu" type="button" aria-label="Toggle navigation" aria-expanded="false"><i></i><i></i></button>
+    <nav aria-label="Primary navigation">
+      <a href="#overview">Overview</a>
+      <a href="#dataset">Dataset</a>
+      <a href="#protocol">Protocol</a>
+      <a href="#results">Results</a>
+      <a href="#analysis">Analysis</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="chips">
+          <span>Brain-perceived multimedia</span>
+          <span>Facial EEG dataset</span>
+          <span>Randomized trials</span>
+        </div>
+        <p class="overline">A facial-image stimulated EEG benchmark</p>
+        <h1><em>EEG-Face:</em> A Facial-Image Stimulated EEG Data-Set for Analysis of Brain Perceived Multimedia</h1>
+        <p class="summary">
+          EEG-Face establishes a high-density EEG benchmark for studying how human brains perceive facial identities, linking content-rich face stimuli with randomized EEG responses and three usability tests.
+        </p>
+        <div class="hero-actions">
+          <a class="button primary" href="#dataset">Explore dataset</a>
+          <a class="button" href="https://github.com/eeg-wx2024/EEG-Face" target="_blank" rel="noreferrer">Dataset & Code</a>
+        </div>
+        <p class="note">No manuscript file is hosted on this project page.</p>
+      </div>
+
+      <figure class="paper-figure hero-figure">
+        <button type="button" data-image="assets/overview.png" aria-label="Open EEG-Face overview">
+          <img src="assets/overview.png" alt="EEG-Face dataset construction and usability tests">
+          <span>Figure 1 · Open full size</span>
+        </button>
+      </figure>
+
+      <div class="stats" aria-label="Dataset highlights">
+        <div><strong>20K</strong><span>EEG trials</span><small>randomized face stimuli</small></div>
+        <div><strong>40</strong><span>identities</span><small>gender-balanced faces</small></div>
+        <div><strong>128</strong><span>channels</span><small>high-density recording</small></div>
+        <div><strong>3</strong><span>usability tests</span><small>gender, pairing, recognition</small></div>
+      </div>
+    </section>
+
+    <section class="section" id="overview">
+      <header class="section-title">
+        <span>01</span>
+        <div>
+          <p class="overline">Motivation</p>
+          <h2>Face perception deserves its own EEG benchmark.</h2>
+        </div>
+        <p>Existing EEG visual-decoding datasets mostly use general object categories. EEG-Face focuses on human faces, a central multimedia signal with rich identity and social semantics.</p>
+      </header>
+
+      <div class="problem-grid">
+        <article>
+          <span>Challenge A</span>
+          <h3>General concepts are too coarse</h3>
+          <p>Object-level EEG datasets are useful, but they do not directly support fine-grained analysis of how the brain perceives facial identity.</p>
+        </article>
+        <article>
+          <span>Challenge B</span>
+          <h3>Randomized trials are hard</h3>
+          <p>Removing deterministic block effects makes EEG classification more realistic, but also substantially more challenging.</p>
+        </article>
+        <article>
+          <span>Key contribution</span>
+          <h3>Content-rich facial stimulation</h3>
+          <p>EEG-Face expands each identity with diverse facial images while preserving identity consistency, then records high-density brain responses.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section dataset" id="dataset">
+      <header class="section-title">
+        <span>02</span>
+        <div>
+          <p class="overline">Dataset construction</p>
+          <h2>From core identities to 20,000 face-EEG trials.</h2>
+        </div>
+        <p>The dataset starts from 40 Chinese film-star identities, then uses content-rich expansion to increase facial diversity without changing identity.</p>
+      </header>
+
+      <div class="dataset-grid">
+        <div class="dataset-card">
+          <strong>40 × 500</strong>
+          <span>face images</span>
+          <p>Each of 40 identities is expanded to 500 facial stimuli, totaling 20,000 images.</p>
+        </div>
+        <div class="dataset-card">
+          <strong>20 / 20</strong>
+          <span>gender balance</span>
+          <p>Male and female identities are balanced to support gender-perception analysis.</p>
+        </div>
+        <div class="dataset-card">
+          <strong>126 × 500</strong>
+          <span>EEG matrix</span>
+          <p>After preprocessing, each trial is represented with EEG channels and time samples.</p>
+        </div>
+      </div>
+
+      <figure class="paper-figure wide">
+        <button type="button" data-image="assets/stimulation-paradigm.png" aria-label="Open stimulation paradigm">
+          <img src="assets/stimulation-paradigm.png" alt="Structural overview of the EEG-Face stimulation paradigm">
+          <span>Figure 3 · Open full size</span>
+        </button>
+        <figcaption>Randomized presentation controls the order of face stimuli and inserts fixation/blank intervals to reduce carry-over effects.</figcaption>
+      </figure>
+    </section>
+
+    <section class="section protocol" id="protocol">
+      <header class="section-title">
+        <span>03</span>
+        <div>
+          <p class="overline">Usability tests</p>
+          <h2>Three ways to probe brain-perceived faces.</h2>
+        </div>
+        <p>EEG-Face is evaluated through gender decoding, EEG-stimulus pairing verification, and face recognition from randomized EEG trials.</p>
+      </header>
+
+      <div class="protocol-grid">
+        <article>
+          <span>01</span>
+          <h3>Gender perception</h3>
+          <p>Classify randomized EEG trials into male/female perceived faces to test whether gender-related neural patterns are learnable.</p>
+        </article>
+        <article>
+          <span>02</span>
+          <h3>EEG-stimulus pairing</h3>
+          <p>Use contrastive EEG-image representations to verify whether an EEG trial matches its corresponding visual stimulus.</p>
+        </article>
+        <article>
+          <span>03</span>
+          <h3>Face recognition</h3>
+          <p>Classify randomized EEG trials across facial identities, then compare single-trial and super-trial settings.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section results" id="results">
+      <header class="section-title">
+        <span>04</span>
+        <div>
+          <p class="overline">Empirical validation</p>
+          <h2>EEG-Face shows measurable face-related neural signals.</h2>
+        </div>
+        <p>The absolute accuracies are intentionally modest: randomized EEG face recognition is difficult, but results remain consistently above chance and improve with super-trials.</p>
+      </header>
+
+      <div class="result-cards">
+        <article><strong>68.8%</strong><span>gender accuracy</span><p>EEGNet on the 10-male / 20-female setting.</p></article>
+        <article><strong>67.0%</strong><span>1:1 pairing</span><p>NICE-EEG with super-trials.</p></article>
+        <article><strong>20.5%</strong><span>1:N Top-5</span><p>Super-trial EEG-stimulus matching.</p></article>
+        <article><strong>18.3%</strong><span>recognition Top-5</span><p>Best reported super-trial result.</p></article>
+      </div>
+
+      <div class="table-grid">
+        <div class="table-block">
+          <div class="table-heading"><h3>Gender identification</h3><span>randomized EEG trials</span></div>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th>Model</th><th>Accuracy</th><th>Model</th><th>Accuracy</th></tr></thead>
+              <tbody>
+                <tr><td>SVM</td><td>52.3%</td><td>EEGChannelNet</td><td>54.1%</td></tr>
+                <tr><td>KNN</td><td>51.2%</td><td>EEGConformer</td><td>54.0%</td></tr>
+                <tr><td>LSTM</td><td>54.3%</td><td>NICE-EEG</td><td>54.1%</td></tr>
+                <tr><td>MLP</td><td>53.8%</td><td>EEGNet</td><td>54.4%</td></tr>
+                <tr><td>CNN</td><td>54.1%</td><td class="ours">EEGNet, 10M & 20F</td><td class="ours">68.8%</td></tr>
+                <tr><td>SyncNet</td><td>54.0%</td><td></td><td></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="table-block">
+          <div class="table-heading"><h3>EEG-image pairing</h3><span>NICE-EEG</span></div>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th>Trial setting</th><th>1:1 Top-1</th><th>1:N Top-1</th><th>1:N Top-5</th></tr></thead>
+              <tbody>
+                <tr><td>Single-trial</td><td>58.0%</td><td>3.9%</td><td>17.5%</td></tr>
+                <tr class="ours"><td>Super-trial</td><td>67.0%</td><td>4.4%</td><td>20.5%</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section analysis" id="analysis">
+      <header class="section-title">
+        <span>05</span>
+        <div>
+          <p class="overline">Recognition analysis</p>
+          <h2>Super-trials make the signal cleaner.</h2>
+        </div>
+        <p>Averaging trials improves SNR and yields broad recognition gains across deep EEG classifiers.</p>
+      </header>
+
+      <div class="analysis-grid">
+        <figure class="paper-figure">
+          <button type="button" data-image="assets/supertrial-comparison.png" aria-label="Open super-trial comparison">
+            <img src="assets/supertrial-comparison.png" alt="Comparison between single-trial and super-trial recognition">
+            <span>Figure 4 · Open full size</span>
+          </button>
+          <figcaption>Recognition performance rises under the super-trial setting, especially for Top-5 accuracy.</figcaption>
+        </figure>
+        <div class="table-block recognition">
+          <div class="table-heading"><h3>Brain-perceived face recognition</h3><span>single randomized trials</span></div>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th>Model</th><th>Top-1</th><th>Top-5</th><th>Params</th></tr></thead>
+              <tbody>
+                <tr><td>SVM</td><td>3.2%</td><td>13.3%</td><td>1.9M</td></tr>
+                <tr><td>KNN</td><td>2.7%</td><td>11.8%</td><td>-</td></tr>
+                <tr><td>LSTM</td><td>3.3%</td><td>14.1%</td><td>0.1M</td></tr>
+                <tr><td>MLP</td><td>3.1%</td><td>13.5%</td><td>6.3M</td></tr>
+                <tr><td>CNN</td><td>3.4%</td><td>14.4%</td><td>0.004M</td></tr>
+                <tr><td>EEGNet</td><td>3.4%</td><td>14.7%</td><td>0.01M</td></tr>
+                <tr><td>EEGChannelNet</td><td>3.2%</td><td>14.2%</td><td>4.5M</td></tr>
+                <tr class="ours"><td>SyncNet</td><td>3.4%</td><td>14.8%</td><td>0.04M</td></tr>
+                <tr><td>EEGConformer</td><td>3.3%</td><td>14.1%</td><td>0.6M</td></tr>
+                <tr><td>NICE-EEG</td><td>3.2%</td><td>14.1%</td><td>0.3M</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="figure-strip">
+        <figure class="paper-figure">
+          <button type="button" data-image="assets/varying-faces.png" aria-label="Open varying identities table">
+            <img src="assets/varying-faces.png" alt="Test results for varying number of faces">
+            <span>Table 4 · Open full size</span>
+          </button>
+          <figcaption>Increasing the number of identities progressively intensifies the EEG-based recognition task.</figcaption>
+        </figure>
+        <figure class="paper-figure">
+          <button type="button" data-image="assets/related-stimuli.png" aria-label="Open related stimuli comparison">
+            <img src="assets/related-stimuli.png" alt="Representative visual stimuli from related EEG datasets">
+            <span>Figure 2 · Open full size</span>
+          </button>
+          <figcaption>Representative object stimuli from prior EEG visual-decoding datasets, included as context.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section status">
+      <div>
+        <p class="overline">Project status</p>
+        <h2>Hosted project page for EEG-Face.</h2>
+        <p>This page uses figures and reported values from the provided manuscript. It hosts only the project page assets and does not include the paper file.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand" href="#top">EEG<span>-FACE</span></a>
+    <p>Facial-image stimulated EEG dataset for brain-perceived multimedia.</p>
+    <p>Project page · 2026</p>
+  </footer>
+
+  <dialog class="lightbox">
+    <button class="close" type="button" aria-label="Close image">×</button>
+  </dialog>
+  <script src="script.js"></script>
+</body>
+</html>
